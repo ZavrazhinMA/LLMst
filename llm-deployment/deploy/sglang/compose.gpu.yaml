@@ -32,5 +32,25 @@ services:
               count: 1
               capabilities: [gpu]
 
+  # Запускаем отдельно после проверки SGLang.
+  dcgm-exporter:
+    image: nvcr.io/nvidia/k8s/dcgm-exporter:4.8.0-4.10.0-distroless
+    container_name: dcgm-exporter
+    profiles: [monitoring]
+    ports:
+      - "127.0.0.1:9400:9400"
+    environment:
+      DCGM_EXPORTER_INTERVAL: "5000"
+      NVIDIA_MIG_MONITOR_DEVICES: ""
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
 volumes:
   hf-cache:
