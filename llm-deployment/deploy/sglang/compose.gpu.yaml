@@ -1,6 +1,6 @@
 services:
   sglang:
-    image: lmsysorg/sglang:latest
+    image: lmsysorg/sglang:v1.0.0-cu130
     container_name: sglang
     profiles: [single]
     volumes:
