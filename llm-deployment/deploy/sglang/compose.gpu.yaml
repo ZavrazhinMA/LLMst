@@ -1,0 +1,56 @@
+services:
+  sglang:
+    image: lmsysorg/sglang:v1.0.0-cu130
+    container_name: sglang
+    profiles: [single]
+    volumes:
+      - hf-cache:/root/.cache/huggingface
+    ports:
+      - "127.0.0.1:30000:30000"
+    entrypoint: python3 -m sglang.launch_server
+    command: --model-path Qwen/Qwen3-8B
+      --host 0.0.0.0
+      --port 30000
+      --dtype bfloat16
+      --context-length 8192
+      --enable-metrics
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    ipc: host
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:30000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      start_period: 5m
+      retries: 3
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # Запускаем отдельно после проверки SGLang.
+  dcgm-exporter:
+    image: nvcr.io/nvidia/k8s/dcgm-exporter:4.8.0-4.10.0-distroless
+    container_name: dcgm-exporter
+    profiles: [monitoring]
+    ports:
+      - "127.0.0.1:9400:9400"
+    environment:
+      DCGM_EXPORTER_INTERVAL: "5000"
+      NVIDIA_MIG_MONITOR_DEVICES: ""
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+volumes:
+  hf-cache:

@@ -1,0 +1,12 @@
+{
+  "live": false,
+  "target": "sglang-vm",
+  "port": null,
+  "socket": "",
+  "python": "python3",
+  "model_dir": "",
+  "started_at": "",
+  "pair_usd_hour": null,
+  "other_usd": 0,
+  "output": "~/sglang-runs"
+}
