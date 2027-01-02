@@ -1,0 +1,13 @@
+{
+  "live": false,
+  "target": "",
+  "port": null,
+  "socket": "",
+  "python": "python3",
+  "model_dir": "",
+  "started_at": "",
+  "pair_usd_hour": null,
+  "other_usd": 2,
+  "minutes": 90,
+  "output": ""
+}
